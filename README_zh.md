@@ -18,6 +18,7 @@
 
 ### 默认安全模式
 - 仅允许 `SELECT`, `SHOW`, `DESCRIBE`, `EXPLAIN` 查询
+- 禁止所有 `WITH` 语句,因为它可能封装写操作
 - 禁止危险操作如 `DROP`, `DELETE`, `UPDATE`, `INSERT` 等
 - 严格限制在配置的数据库范围内操作
 - 防止SQL注入攻击
@@ -86,6 +87,7 @@
 
 **安全限制:**
 - 默认仅允许查询操作（SELECT, SHOW, DESCRIBE, EXPLAIN）
+- 安全模式下会直接拒绝 `WITH` 语句
 - 自动检测和阻止危险操作
 - 限制在配置的数据库范围内
 

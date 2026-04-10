@@ -19,6 +19,7 @@ A Python-based PostgreSQL MCP server providing secure database operations with b
 
 ### Default Safe Mode
 - Only allows `SELECT`, `SHOW`, `DESCRIBE`, `EXPLAIN` queries
+- Blocks all `WITH` statements because they can wrap write operations
 - Blocks dangerous operations like `DROP`, `DELETE`, `UPDATE`, `INSERT`
 - Strictly limits operations to the configured database scope
 - Prevents SQL injection attacks using AST-based analysis
@@ -88,6 +89,7 @@ Executes SQL query statements and returns results in JSON format.
 
 **Security Constraints:**
 - Default mode only allows query operations (SELECT, SHOW, DESCRIBE, EXPLAIN)
+- `WITH` statements are always rejected in safe mode
 - Automatically detects and blocks dangerous operations using AST parsing
 - Operations limited to the configured database scope
 - 100% accuracy in detecting SQL injection attempts

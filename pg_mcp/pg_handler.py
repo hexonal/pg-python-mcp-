@@ -139,7 +139,14 @@ class PostgreSQLHandler:
         sql_keyword = self._extract_sql_keyword(first_token)
 
         # 定义允许的SQL命令
-        safe_commands = {'SELECT', 'SHOW', 'DESCRIBE', 'DESC', 'EXPLAIN', 'WITH'}
+        safe_commands = {'SELECT', 'SHOW', 'DESCRIBE', 'DESC', 'EXPLAIN'}
+
+        if sql_keyword == 'WITH':
+            error_msg = self._get_message(
+                "不允许使用WITH语句。WITH可能封装写操作,存在安全风险。",
+                "WITH statements are not allowed. They can wrap write operations and pose a security risk."
+            )
+            return False, error_msg
 
         if sql_keyword not in safe_commands:
             error_msg = self._get_message(
